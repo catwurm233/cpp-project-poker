@@ -16,5 +16,8 @@ using namespace std;
 
 int main(){
     srand(time(0));
-
+    Deck test;
+    test.printDeck();
+    test.shuffle();
+    test.printDeck();
 }

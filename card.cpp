@@ -23,6 +23,14 @@ int Card::getsuit() const {
     return suit;
 }
 
+bool Card::isValid() const {
+	if (rank < 1 || rank > 13 || suit < 0 || suit > 3) {
+		cout << "Error, invalid card type." << endl;
+		return false;
+	}
+	return true;
+}
+
 bool Card::operator==(const Card& other) const {
     return (rank == other.rank && suit == other.suit);
 }
@@ -41,3 +49,13 @@ bool Card::operator<(const Card& other) const {
         return false;
     }
 }
+
+bool Card::operator>(const Card& other) const {
+    if (suit > other.suit) {
+        return true;
+    } else if (suit == other.suit) {
+        return rank > other.rank;
+    } else {
+        return false;
+    }
+}   

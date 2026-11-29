@@ -1,29 +1,22 @@
 #ifndef deckhpp
 #define deckhpp
-#include "card.hpp"
 #include <iostream>
+#include "card.hpp"
 
-struct Node {
-    Card card;
-    Node* next;
-};
 
 class Deck {
     private:
-        Node* head;
-        int count;
+        Card cards[52];
+        int numCards;
     public:
-        Deck();
-        ~Deck();
-        Deck(const Deck&) = delete;
-        Deck& operator=(const Deck&) = delete;
-        
-        void addCard(const Card& c);
+        Deck();        
+        bool addCard(const Card& c);
         Card drawTopCard();
         bool isEmpty() const;
         void shuffle();
         void reset();
         int size() const; 
+        void printDeck() const;
 };
 
-#endif // deckhpp
+#endif
