@@ -3,8 +3,8 @@
 #include <iostream>
 #include "card.hpp"
 
-
 class Deck {
+    //Deck contains array for 52 cards and integer for number of cards
     private:
         Card cards[52];
         int numCards;

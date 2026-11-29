@@ -20,7 +20,7 @@ int Deck::size() const {
     return numCards;
 }
 
-// Function: Add card to main deck
+// Function: Add card to main deck if card is valid and deck is not full
 bool Deck::addCard(const Card& c) {
     if(!c.isValid()){
         cout << "Error, card not valid" << endl;
@@ -35,6 +35,7 @@ bool Deck::addCard(const Card& c) {
     return true;
 }
 
+//Function: Returns card at top of deck, remove it from deck
 Card Deck::drawTopCard() {
     if (numCards < 1){
         cout << "Error, no cards in deck" << endl;
@@ -44,6 +45,7 @@ Card Deck::drawTopCard() {
     return cards[numCards];
 }
 
+//Function: Checks if deck is empty. True = empty, false = not empty
 bool Deck::isEmpty() const {
     if(numCards > 0){
         return false;
@@ -52,6 +54,7 @@ bool Deck::isEmpty() const {
     }
 }
 
+//Function: Shuffles current deck by switching top card position with random card in deck, repeat for all cards
 void Deck::shuffle() {
     if (numCards == 0){
         cout << "Error, cannot shuffle, no cards in deck" << endl;
@@ -65,6 +68,7 @@ void Deck::shuffle() {
     }
 }
 
+//Function: Resets deck to original full form, exact same logic as deck constructor
 void Deck::reset() {
     numCards = 0;
     for (int s = 0; s < 4; s++){
@@ -75,6 +79,7 @@ void Deck::reset() {
     }
 }
 
+// Function: Prints all cards in deck number 1 through 52 with 1 as top of deck
 void Deck::printDeck() const {
     if(numCards == 0){
         cout << "Error, cannot print cards, deck empty" << endl;
