@@ -13,9 +13,11 @@ class Card {
         
         int getrank() const;
         int getsuit() const;
+        bool isValid() const;
         bool operator==(const Card& other) const;
         friend std::ostream& operator<<(std::ostream& os, const Card& other);
         bool operator<(const Card& other) const;
+        bool operator>(const Card& other) const;
 };
 
     std::ostream& operator<<(std::ostream& os, const Card& other);
