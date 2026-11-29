@@ -2,12 +2,12 @@
 #define handhpp
 #include "card.hpp"
 #include "handvalue.hpp"
-#include <iostream>
-#include <vector>
 
 class Hand {
     private:
-        std::vector<Card> cards;
+        Card cards[7];
+        int cardCount = 0;
+
     public:
         
         void addCard(const Card& c);
@@ -18,7 +18,6 @@ class Hand {
         bool operator>(const Hand& other) const;
         bool operator==(const Hand& other) const;
 
-        HandValue evaluate() const; // evaluate the hand of 7 cards and return the best hand value
-        const std::vector<Card>& getCards() const;
+        HandValue evaluate() const; // evaluate the hand of 7 cards and return the best hand value  
 };
-#endif //handhpp
+#endif //handhpp 
