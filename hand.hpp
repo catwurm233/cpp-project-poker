@@ -5,7 +5,7 @@
 
 class Hand {
     private:
-        Card cards[7];
+        Card handCards[7];
         int cardCount = 0;
 
     public:
@@ -20,4 +20,4 @@ class Hand {
 
         HandValue evaluate() const; // evaluate the hand of 7 cards and return the best hand value  
 };
-#endif //handhpp 
+#endif

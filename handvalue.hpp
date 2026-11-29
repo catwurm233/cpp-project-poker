@@ -39,4 +39,4 @@ bool operator>=(const HandValue& a, const HandValue& b) {
     return !(a < b); 
 }
 
-#endif // handvaluehpp
+#endif 

@@ -5,14 +5,14 @@ using namespace std;
 
 void Hand::addCard(const Card &c) {
     if (cardCount < 7) {
-        cards[cardCount] = c;
+        handCards[cardCount] = c;
         cardCount ++;
     }
 }
 
 void Hand::printHand() const {
     for (int i = 0; i < cardCount; i ++) {
-        cout << cards[i];
+        cout << handCards[i];
     }
 }
 
@@ -41,9 +41,9 @@ HandValue Hand::evaluate() const {
     HandValue result;
 
     for (int i = 0; i < cardCount; i ++) {
-        ranks[i] = cards[i].getrank();
-        suits[i] = cards[i].getsuit();
-        count[cards[i].getrank()]++;
+        ranks[i] = handCards[i].getrank();
+        suits[i] = handCards[i].getsuit();
+        count[handCards[i].getrank()]++;
     }
     while (handIndex < 5) {
     for (int i = 13; i >= 1; i --) {
