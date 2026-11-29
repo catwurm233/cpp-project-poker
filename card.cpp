@@ -19,7 +19,25 @@ int Card::getrank() const {
     return rank;
 }
 
+int Card::getsuit() const {
+    return suit;
+}
+
+bool Card::operator==(const Card& other) const {
+    return (rank == other.rank && suit == other.suit);
+}
+
 ostream& operator<<(ostream& os, const Card& card) {
     os << rankName[card.rank] << " of " << suitName[card.suit];
     return os;
+}
+
+bool Card::operator<(const Card& other) const {
+    if (suit < other.suit) {
+        return true;
+    } else if (suit == other.suit) {
+        return rank < other.rank;
+    } else {
+        return false;
+    }
 }
