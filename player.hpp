@@ -19,14 +19,14 @@ public:
     Player();
     Player(const std::string& name, int startingChips);
 
-    const std::string& getName()       const;
-    const Hand&        getHoleCards()  const;
-    int                getChips()      const;
-    int                getCurrentBet() const;
-    int                getTotalInPot() const;
-    bool               hasFolded()     const;
-    bool               isAllIn()       const;
-    bool               isActive()      const;   // !folded  (may still be all-in)
+    const std::string& getName() const;
+    const Hand& getHoleCards() const;
+    int  getChips() const;
+    int  getCurrentBet() const;
+    int  getTotalInPot() const;
+    bool hasFolded() const;
+    bool isAllIn() const;
+    bool isActive() const;   // !folded  (may still be all-in)
 
     void dealHoleCard(const Card& c);           // add one hole card
     void clearHoleCards();                      // reset between hands
