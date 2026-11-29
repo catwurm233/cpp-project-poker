@@ -32,12 +32,20 @@ bool Hand::operator==(const Hand &other) const {
     return evaluate() == other.evaluate();
 }
 
+int Hand::hasRankCount(const int *count, int excludedRank, int minimumCount) const {
+    for (int i = 13; i >= 1; i --) {
+        if (i != excludedRank && count[i] >= minimumCount) {
+            return i;
+        }
+    }
+    return 0;
+}
+
 HandValue Hand::evaluate() const {
     int ranks[7];
     int suits[7];
     int count[14] = {};
     int kickerIndex = 1;
-    int handIndex = 0;
     HandValue result;
 
     for (int i = 0; i < cardCount; i ++) {
@@ -45,42 +53,68 @@ HandValue Hand::evaluate() const {
         suits[i] = cards[i].getsuit();
         count[cards[i].getrank()]++;
     }
-    while (handIndex < 5) {
     for (int i = 13; i >= 1; i --) {
         if (count[i] == 4) {
-            handIndex += 4;
             result.rank = 7;
             result.tiebreakers[0] = i;
-            for (int j = 13; j >= 1; j --) {
-                if (count[j] == 1) {
-                    result.tiebreakers[1] = j;
-                    handIndex += 1;
-                    break;
-                }
-            }
+            result.tiebreakers[1] = hasRankCount(count, i, 1);
             return result;
         } // four of a kind 
 
         if (count[i] == 3) {
-            handIndex += 3;
             result.tiebreakers[0] = i;
-            for (int j = 13; j >= 1; j --) {
-                if (count[j] == 2) {
-                    result.tiebreakers[1] = j;
-                    result.rank = 6;
-                    handIndex += 2;
-                } // full house
-                else if (count[j] == 1) {
-                    result.tiebreakers[kickerIndex] = j;
+            int pairRank = hasRankCount(count, i, 2);
+            if (pairRank > 0) {
+                result.rank = 6;
+                result.tiebreakers[1] = pairRank;
+                return result;
+            } // full house
+            else {
+                result.rank = 3;
+                while (kickerIndex <= 2) {
+                    int kicker = hasRankCount(count, i, 1);
+                    if (kicker == 0) {
+                        break;
+                    }
+                    result.tiebreakers[kickerIndex] = kicker;
                     kickerIndex ++;
-                    result.rank = 3;
-                    handIndex += 1;
-                } // 3 of a kind
-            }
-            kickerIndex = 1;
+                    count[kicker]--;
+                }
+                return result;
+            } // three of a kind
         }
+
+        if (count[i] == 2) {
+            kickerIndex = 1;
+            result.tiebreakers[0] = i;
+            count[i]-= 2;
+            int kicker = hasRankCount(count, i, 2);
+            if(kicker >= 1) {
+                result.rank = 2;
+                result.tiebreakers[1] = kicker;
+                count[kicker]-= 2;
+                int secondkicker = hasRankCount(count, i, 1);
+                result.tiebreakers[2] = secondkicker;
+                return result;
+            } // two pairs
+            else {
+                result.rank = 1;
+                while (kickerIndex <= 3) {
+                    int kicker = hasRankCount(count, i, 1);
+                    if (kicker == 0) {
+                        break;
+                    }
+                    result.tiebreakers[kickerIndex] = kicker;
+                    kickerIndex ++;
+                    count[kicker]--;
+                }
+                return result;
+            } // pair
+        }
+
+        
     }
-}
+    return result;
 }
 
 

@@ -19,5 +19,6 @@ class Hand {
         bool operator==(const Hand& other) const;
 
         HandValue evaluate() const; // evaluate the hand of 7 cards and return the best hand value  
+        int hasRankCount (const int *count, int excludedRank, int minimumCount) const;
 };
 #endif //handhpp 
