@@ -111,8 +111,17 @@ HandValue Hand::evaluate() const {
                 return result;
             } // pair
         }
-
-        
+        result.rank = 0;
+        kickerIndex = 0;
+        while (kickerIndex <= 5) {
+            int kicker = hasRankCount(count, i ,1);
+            if (kicker == 0) {
+                break;
+            }
+            result.tiebreakers[kickerIndex] = kicker;
+            kickerIndex ++;
+            count[kicker]--;
+        }
     }
     return result;
 }
