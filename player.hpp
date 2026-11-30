@@ -28,7 +28,6 @@ public:
     bool isAllIn() const;
     bool isActive() const;   // !folded  (may still be all-in)
 
-    void setName() const;
     void dealHoleCard(const Card& c);           // add one hole card
     void clearHoleCards();                      // reset between hands
 
