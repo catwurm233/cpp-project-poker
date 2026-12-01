@@ -189,6 +189,7 @@ bool Game::needsToAct(int seat) const{
 }
 
 void Game::bettingRound(){
+    
 
 }
 
@@ -199,9 +200,40 @@ void bettingRound(){
 void Game::takeTurn(int seat){
     cout << players[seat].getName() << "'s turn. Current bet: " 
     << currentBet << ", your chips: " << players[seat].getChips() << endl;
+    cout << "Your hole cards: ";
+    players[seat].getHoleCards().printHand();
+    cout << "Community cards: ";
+    for (int i = 0; i < revealed; i++){
+        cout << community[i] << " ";
+    }
+    cout << "How much would you like to bet? (0 to fold, -1 to check/call, or enter amount to raise): ";
+    int betAmount;
+    cin >> betAmount;
+    if (betAmount == 0) {
+        players[seat].fold();
+    }
+    else if (betAmount == -1) {
+        int callAmount = currentBet - players[seat].getCurrentBet();
+        if (callAmount > 0) {
+            placeBet(seat, callAmount);
+        }
+    }
+    else {
+        placeBet(seat, betAmount);
+    }
+    cout << endl;
 }     
 
 void Game::placeBet(int seat, int amount){
+    currentBet = amount;
+    players[seat].commit(amount); // Player commits the amount to the pot
+    pot += amount;
+    cout << players[seat].getName() << " bets " << amount << " chips." << endl;
+    cout << "Pot is now: " << pot << " chips." << endl;
+    if (amount > minRaise) {
+        minRaise = amount; // Update minimum raise if the bet is higher
+    }
+    
 }
 
 

@@ -44,7 +44,7 @@ private:
 	bool needsToAct(int seat) const; // if player needs to bet 
 	void bettingRound();
 	void takeTurn(int seat);          // menu: fold, check/call, bet/raise
-	void placeBet(int seat, int amount);
+	void placeBet(int seat, int amount); // player bets amount, updates pot and currentBet
 
     //End
     HandValue evaluateHand(int seat) const;  // best 5 of the 7 cards
