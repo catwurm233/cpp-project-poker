@@ -180,20 +180,19 @@ void Game::startBettingRound() {
 	minRaise = ante;
 	for (int i = 0; i < numPlayers; i++) {
 		players[i].resetForNewRound();
-		
+		acted[i] = false;
 	}
 }
 
 bool Game::needsToAct(int seat) const{
+    if (!players[seat].isActive() || players[seat].isAllIn()) {
+        return false;
+    }
 
 }
 
 void Game::bettingRound(){
-    
-
-}
-
-void bettingRound(){
+    startBettingRound();
 
 }
 
@@ -239,7 +238,17 @@ void Game::placeBet(int seat, int amount){
 
 // End
 
+HandValue Game::evaluateHand(int seat) const{
+    Hand full = players[seat].getHoleCards();
+    for (int i = 0; i < 5; i++) {
+        full.addCard(community[i]);
+    }
+    return full.evaluate();
+}  
 
+void Game::awardPot(){
+
+}
 
 
 
