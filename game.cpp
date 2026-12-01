@@ -38,7 +38,7 @@ bool Game::addPlayer(const string& name, int chips) {
     return true;
 }
 
-// HELPERS-------------------------------------
+// HELPERS -------------------------------------
 int Game::playersActive() const {
     int playersActive = 0;
     for (int i = 0; i < numPlayers; i++){
@@ -133,7 +133,7 @@ void Game::playGame(){
     cin >> numPlayers;
     if(numPlayers < 2){
         cout << "Not enough players to start the game" << endl;
-    }else if (numPlayers > 6){
+    }else if (numPlayers > maxPlayers){
         cout << "Maximum 6 players" << endl;
     }else{
         for (int i = 0; i < numPlayers; i++){
@@ -184,23 +184,19 @@ void Game::startBettingRound() {
 	}
 }
 
-void startBettingRound(){
+bool Game::needsToAct(int seat) const{
 
 }
 
-bool needsToAct(int seat){
+void Game::bettingRound(){
 
 }
 
-void bettingRound(){
-
-}
-
-void takeTurn(int seat){
+void Game::takeTurn(int seat){
 
 }     
 
-void placeBet(int seat, int amount){
+void Game::placeBet(int seat, int amount){
 
 }
 
