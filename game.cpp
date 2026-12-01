@@ -38,7 +38,7 @@ bool Game::addPlayer(const string& name, int chips) {
     return true;
 }
 
-// HELPERS-------------------------------------
+// HELPERS -------------------------------------
 int Game::playersActive() const {
     int playersActive = 0;
     for (int i = 0; i < numPlayers; i++){
@@ -184,11 +184,11 @@ void Game::startBettingRound() {
 	}
 }
 
-void startBettingRound(){
+bool Game::needsToAct(int seat) const{
 
 }
 
-bool needsToAct(int seat){
+void Game::bettingRound(){
 
 }
 
