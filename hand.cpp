@@ -55,6 +55,9 @@ HandValue Hand::evaluate() const {
     bool hasstraight = false;
     bool has3ofakind = false;
     int threeRank = 0;
+    int suitCount[4] = {};
+    int suit = 0;
+    int maxSuitCount = 0;
     HandValue result;
 
     for (int i = 0; i < cardCount; i ++) {
@@ -135,6 +138,36 @@ HandValue Hand::evaluate() const {
             }
         }
     }
+
+    for (int i = 0; i < cardCount; i ++) {
+        suitCount[handCards[i].getsuit()] ++;
+    }
+
+    for (int i = 0; i < 4; i ++) {
+        if (suitCount[i] > maxSuitCount) {
+            maxSuitCount = suitCount[i];
+            suit = i;
+        }
+    }
+
+    if (maxSuitCount >= 5) {
+        result.rank = 5;
+
+    for (int i = 13; i >= 1; i --) {
+        if (count[i] >= 1) {
+            for (int j = 0; j < cardCount; j ++) {
+                if (kickerIndex == 5) {
+                    break;
+                }
+                if (handCards[j].getsuit() == suit && handCards[j].getrank() == i) {
+                    result.tiebreakers[kickerIndex - 1] = handCards[j].getrank();
+                    kickerIndex ++;
+                }
+            }
+        }
+    }
+        return result;
+    } // flush 
 
     if (hasstraight) {
         result.rank = 4;
