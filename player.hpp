@@ -36,6 +36,8 @@ public:
     void fold();
 
     void resetForNewRound();
+    void winChips(int amount);
+    void resetForNewHand();
 
     friend std::ostream& operator<<(std::ostream& os, const Player& p);
 };

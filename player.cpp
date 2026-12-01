@@ -80,7 +80,18 @@ void Player::fold() {
 
 void Player::resetForNewRound() {
     currentBet = 0; // Reset current bet
-    folded = false; // Reset folded status
+}
+
+void Player::winChips(int amount) {
+    chips += amount;
+}
+
+void Player::resetForNewHand() {
+    clearHoleCards();
+    currentBet = 0;
+    totalInPot = 0;
+    folded = false;
+    allIn = false;
 }
 
 ostream& operator<<(ostream& os, const Player& p) {

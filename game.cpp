@@ -16,13 +16,14 @@ using namespace std;
 // Game constructor
 Game::Game() {
     numPlayers = 0;
-    notRevealed = 0;
+    revealed = 0;
     minRaise = ante;
     currentBet = 0;
     pot = 0;
 
 }
 
+// SETUP ---------------------------------------------------
 bool Game::addPlayer(const string& name, int chips) {
     if(numPlayers > 5){
         cout << "Error, only 6 players allowed maximum" << endl;
@@ -37,6 +38,7 @@ bool Game::addPlayer(const string& name, int chips) {
     return true;
 }
 
+// HELPERS-------------------------------------
 int Game::playersActive() const {
     int playersActive = 0;
     for (int i = 0; i < numPlayers; i++){
@@ -45,6 +47,16 @@ int Game::playersActive() const {
         }
     }
     return playersActive;
+}
+
+int Game::playersWhoCanPay() const{
+    int playersWhoCanPay = 0;
+    for (int i = 0; i < numPlayers; i++){
+        if(players[i].getChips() > ante){
+            playersWhoCanPay++;
+        }
+    }
+    return playersWhoCanPay;
 }
 
 bool Game::anyoneAllIn() const {
@@ -56,11 +68,10 @@ bool Game::anyoneAllIn() const {
     return false;
 }
 
-void Game::startGame() {
-    gameDeck.reset();
-    gameDeck.shuffle();
+// maybe maxbet function
 
-}
+
+// GAME FLOW ------------------------------------------
 
 void Game::dealHole(){
     for(int i = 0; i < playersActive(); i++){
@@ -73,21 +84,128 @@ void Game::dealCommunity(){
     gameDeck.drawTopCard();   // burn 1 card
     for(int i = 0; i < 5; i++){
         community[i] = gameDeck.drawTopCard();
-        notRevealed++;
     }
+}
+
+void Game::revealCards(int count) {
+    revealed += count;
+    showTable();
 }
 
 void Game::showTable() const{
     cout << "Community cards on table: " << endl;
-    for(int i = 5; i > notRevealed; i--){
-        cout << community[i-1] << endl;
-          
+    for(int i = 0; i < revealed; i++){
+        cout << community[i] << endl;
     }
-    for(int i = 5; i > 5-notRevealed; i--){
-        cout << "???" << endl;
+    for(int i = revealed-1; i < 5; i++){
+        cout << "[???]" << endl;
     }
     cout << "Pot: " << pot << " chips" << endl;
 }
+
+void Game::startHand(){
+    gameDeck.reset();
+    gameDeck.shuffle();
+    pot = 0;
+    revealed = 0;
+
+    cout << endl << "NEW ROUND" << endl;
+    for (int i = 0; i < numPlayers; i++) {
+        players[i].resetForNewHand();
+        if (players[i].getChips() >= ante) {
+            pot += players[i].commit(ante);
+            cout << players[i].getName() << " pays the ante of " << ante << "." << endl;
+        }
+        else {
+            players[i].fold();       // cannot pay, so sits out
+            cout << players[i].getName() << " unable to pay ante of " << ante << ", folds" << endl;
+        }
+    }
+
+    dealHole();
+    dealCommunity();
+}
+
+// Begin game 
+void Game::playGame(){
+    cout << "Texas Hold'em poker, ante: " << ante << " chips" << endl;
+    cout << "Enter number of players (2 - " << maxPlayers << "): " << endl;
+    cin >> numPlayers;
+    if(numPlayers < 2){
+        cout << "Not enough players to start the game" << endl;
+    }else if (numPlayers > 6){
+        cout << "Maximum 6 players" << endl;
+    }else{
+        for (int i = 0; i < numPlayers; i++){
+            cout << "Enter player " << i+1 << "'s name and chips" << endl;
+            string playerName;
+            int playerChips;
+            cin >> playerName >> playerChips;
+            addPlayer(playerName, playerChips);
+        }
+    }
+}
+
+// Game flow
+void Game::playHand(){
+    startHand();
+
+    cout << endl << "--- Pre-flop ---" << endl;
+    showTable();
+    bettingRound();
+
+    // Stop early if everyone but one player has folded
+    if (playersActive() > 1) {
+        cout << endl << "--- Flop ---" << endl;
+        revealCards(3);
+        bettingRound();
+    }
+    if (playersActive() > 1) {
+        cout << endl << "--- Turn ---" << endl;
+        revealCards(1);
+        bettingRound();
+    }
+    if (playersActive() > 1) {
+        cout << endl << "--- River ---" << endl;
+        revealCards(1);
+        bettingRound();
+    }
+
+    awardPot();
+}
+
+// Betting
+void Game::startBettingRound() {
+	currentBet = 0;
+	minRaise = ante;
+	for (int i = 0; i < numPlayers; i++) {
+		players[i].resetForNewRound();
+		
+	}
+}
+
+void startBettingRound(){
+
+}
+
+bool needsToAct(int seat){
+
+}
+
+void bettingRound(){
+
+}
+
+void takeTurn(int seat){
+
+}     
+
+void placeBet(int seat, int amount){
+
+}
+
+
+// End
 
 
 

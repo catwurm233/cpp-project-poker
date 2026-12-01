@@ -13,39 +13,46 @@ class Game {
 private:
     Deck gameDeck;
     Player players[maxPlayers];  //maximum of 6 players
-    int numPlayers;  //# of players
+    bool acted[maxPlayers];
+    int numPlayers;  //number of players
     Card community[5];
-    int notRevealed;  //# of community cards unrevealed
+    int revealed;  //number of community cards revealed
     int minRaise;  //minimum possible raise
     int currentBet; //bet amount from each player needed to stay in
     int pot;  // 1 main pot
 
 
 
-public:
+    //Setup
+    bool addPlayer(const std::string& name, int chips);
 
-    Game();
-    bool addPlayer(const string& name, int chips);
+    //Helpers
     int playersActive() const;
+    int playersWhoCanPay() const;
     bool anyoneAllIn() const;
 
-    void startGame();
+    //Game flow
+    void playHand();
+    void startHand();
     void dealHole();
     void dealCommunity();
+    void revealCards(int count); // reveals "count" number of cards 
     void showTable() const;
 
+    //Betting
 	void startBettingRound();
 	bool needsToAct(int seat) const;
 	void bettingRound();
 	void takeTurn(int seat);          // menu: fold, check/call, bet/raise
 	void placeBet(int seat, int amount);
 
+    //End
     HandValue evaluateHand(int seat) const;  // best 5 of the 7 cards
 	void awardPot();
 
+public:
     Game();
-	bool addPlayer(const std::string& name, int chips);
-	void playHand();
+	void playGame();
 };
 
 
