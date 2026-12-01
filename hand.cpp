@@ -46,6 +46,11 @@ HandValue Hand::evaluate() const {
     int suits[7];
     int count[14] = {};
     int kickerIndex = 1;
+    int consec = 0;
+    int bigstraightrank = 0;
+    bool sameSuit = true;
+    int straightSuit = 0;
+    int suitcard = 0;
     HandValue result;
 
     for (int i = 0; i < cardCount; i ++) {
@@ -53,7 +58,53 @@ HandValue Hand::evaluate() const {
         suits[i] = handCards[i].getsuit();
         count[handCards[i].getrank()]++;
     }
+
     for (int i = 13; i >= 1; i --) {
+            if (count[i-1] >= 1 && count[i] >= 1){
+                consec++;
+                if (i > bigstraightrank) {
+                    bigstraightrank = i;
+                }
+            }
+            else {
+                consec = 0;
+                bigstraightrank = 0;
+            }
+            if (consec == 5) {
+                for (int j = 0; j < 3; j ++) {
+                    if (count[bigstraightrank - j] == 1) {
+                        suitcard = bigstraightrank - j;
+                        break;
+                    }
+                }
+                for (int j = 0; j < cardCount; j ++) {
+                    if (handCards[j].getrank() == suitcard) {
+                        straightSuit = handCards[j].getsuit();
+                    }
+                }
+                sameSuit = true;
+                for (int j = bigstraightrank; j > bigstraightrank - 5; j --) {
+                    bool found = false;
+                    for (int k = 0; k < cardCount; k ++) {
+                        if (handCards[k].getrank() == j && handCards[k].getsuit() == straightSuit) {
+                            found = true;
+                        }
+                    }
+                    if (found == false) {
+                    sameSuit = false;
+                }    
+                }                
+                if (sameSuit) {
+                        result.rank = 8;
+                        result.tiebreakers[0] = bigstraightrank;
+                    } // straight flush
+                    else {
+                        result.rank = 4;
+                        result.tiebreakers[0] = bigstraightrank;
+                    } // straight
+                return result;
+            }
+
         if (count[i] == 4) {
             result.rank = 7;
             result.tiebreakers[0] = i;
@@ -111,18 +162,18 @@ HandValue Hand::evaluate() const {
                 return result;
             } // pair
         }
-        result.rank = 0;
-        kickerIndex = 0;
-        while (kickerIndex <= 5) {
-            int kicker = hasRankCount(count, i ,1);
-            if (kicker == 0) {
-                break;
-            }
-            result.tiebreakers[kickerIndex] = kicker;
-            kickerIndex ++;
-            count[kicker]--;
-        }
     }
+    result.rank = 0;
+    kickerIndex = 0;
+    while (kickerIndex <= 5) {
+        int kicker = hasRankCount(count, 0 ,1);
+        if (kicker == 0) {
+            break;
+        }
+        result.tiebreakers[kickerIndex] = kicker;
+        kickerIndex ++;
+        count[kicker]--;
+    } //high card
     return result;
 }
 
