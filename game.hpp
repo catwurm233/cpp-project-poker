@@ -4,57 +4,49 @@
 #include "deck.hpp"
 #include "hand.hpp"
 #include "player.hpp"
-#include <vector>
 #include <string>
 
+const int maxPlayers = 6;
+const int ante = 5;
+
 class Game {
-public:
-    enum class Round { PreFlop, Flop, Turn, River, Showdown, Done };
-
 private:
-    Deck                 deck;
-    Hand                 board;         // community cards
-    std::vector<Player>  players;
-    int                  pot;
-    int                  dealerIndex;
-    int                  currentPlayerIndex;
-    int                  currentBet;    // highest bet THIS round
-    int                  smallBlindAmount;
-    int                  bigBlindAmount;
-    Round                currentRound;
+    Deck gameDeck;
+    Player players[maxPlayers];  //maximum of 6 players
+    int numPlayers;  //# of players
+    Card community[5];
+    int notRevealed;  //# of community cards unrevealed
+    int minRaise;  //minimum possible raise
+    int currentBet; //bet amount from each player needed to stay in
+    int pot;  // 1 main pot
 
-    void advanceDealer();
-    void postBlinds();
-    void dealHoleCards();
-    void dealFlop();                    // burns one card, deals 3
-    void dealTurn();                    // burns one card, deals 1
-    void dealRiver();                   // burns one card, deals 1
-    void burnCard();                    // discard top card (no state change visible)
 
-    void bettingRound();                // loops until every active player has acted & matched
-    void collectBets();                 // move currentBet chips into pot; reset player bets
-    void showdown();                    // evaluate all non-folded, find winner(s)
-    void awardPot();                    // split pot among winners
-    void endHand();
-
-    int  countActivePlayers() const;    // !folded
-    int  nextActivePlayer(int from) const;
-    bool handOver() const;              // ≤1 non-folded player, or everyone all-in
-
-    HandValue bestHandFor(const Player& p) const;   // combines p's hole cards + board
 
 public:
-    Game(const std::vector<std::string>& names,
-         int startingChips,
-         int smallBlind,
-         int bigBlind);
 
-    void playHand();
+    Game();
+    bool addPlayer(const string& name, int chips);
+    int playersActive() const;
+    bool anyoneAllIn() const;
 
-    const Hand&                getBoard()   const;
-    const std::vector<Player>& getPlayers() const;
-    int                        getPot()     const;
-    Round                      getRound()   const;
+    void startGame();
+    void dealHole();
+    void dealCommunity();
+    void showTable() const;
+
+	void startBettingRound();
+	bool needsToAct(int seat) const;
+	void bettingRound();
+	void takeTurn(int seat);          // menu: fold, check/call, bet/raise
+	void placeBet(int seat, int amount);
+
+    HandValue evaluateHand(int seat) const;  // best 5 of the 7 cards
+	void awardPot();
+
+    Game();
+	bool addPlayer(const std::string& name, int chips);
+	void playHand();
 };
 
-#endif // GAME_HPP
+
+#endif 
