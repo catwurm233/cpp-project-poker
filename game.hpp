@@ -41,7 +41,7 @@ private:
 
     //Betting
 	void startBettingRound();
-	bool needsToAct(int seat) const;
+	bool needsToAct(int seat) const; // if player needs to bet 
 	void bettingRound();
 	void takeTurn(int seat);          // menu: fold, check/call, bet/raise
 	void placeBet(int seat, int amount);

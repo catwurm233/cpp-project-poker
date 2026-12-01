@@ -133,8 +133,8 @@ void Game::playGame(){
     cin >> numPlayers;
     if(numPlayers < 2){
         cout << "Not enough players to start the game" << endl;
-    }else if (numPlayers > 6){
-        cout << "Maximum 6 players" << endl;
+    }else if (numPlayers > maxPlayers){
+        cout << "Maximum " << maxPlayers << " players" << endl;
     }else{
         for (int i = 0; i < numPlayers; i++){
             cout << "Enter player " << i+1 << "'s name and chips" << endl;
@@ -196,12 +196,12 @@ void bettingRound(){
 
 }
 
-void takeTurn(int seat){
-
+void Game::takeTurn(int seat){
+    cout << players[seat].getName() << "'s turn. Current bet: " 
+    << currentBet << ", your chips: " << players[seat].getChips() << endl;
 }     
 
-void placeBet(int seat, int amount){
-
+void Game::placeBet(int seat, int amount){
 }
 
 
