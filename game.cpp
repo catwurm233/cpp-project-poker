@@ -193,6 +193,26 @@ bool Game::needsToAct(int seat) const{
 
 void Game::bettingRound(){
     startBettingRound();
+    cout << "Starting betting round. Current bet: " << currentBet << ", minimum raise: " << minRaise << endl;
+    while (true) {
+        bool allActed = true;
+        for (int i = 0; i < numPlayers; i++) {
+            if (needsToAct(i) && !acted[i]) {
+                allActed = false;
+                break;
+            }
+        }
+        if (allActed) {
+            break;
+        }
+
+        for (int i = 0; i < numPlayers; i++) {
+            if (needsToAct(i) && !acted[i]) {
+                takeTurn(i);
+                acted[i] = true;
+            }
+        }
+    }
 
 }
 
@@ -247,7 +267,14 @@ HandValue Game::evaluateHand(int seat) const{
 }  
 
 void Game::awardPot(){
-
+    for (int i = 0; i < numPlayers; i++) {
+        if (players[i].isActive()) {
+            HandValue hv = evaluateHand(i);
+            cout << players[i].getName() << "'s hand: ";
+            players[i].getHoleCards().printHand();
+            cout << " with hand value: " << hv.rank << endl;
+        }
+    }
 }
 
 
