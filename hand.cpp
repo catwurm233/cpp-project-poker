@@ -12,8 +12,9 @@ void Hand::addCard(const Card &c) {
 
 void Hand::printHand() const {
     for (int i = 0; i < cardCount; i ++) {
-        cout << handCards[i];
+        cout << "[" << handCards[i] << "] ";
     }
+    cout << endl;
 }
 
 bool Hand::isEmpty() const {

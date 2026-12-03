@@ -30,6 +30,7 @@ private:
     int playersActive() const;
     int playersWhoCanPay() const;
     bool anyoneAllIn() const;
+    int maxBet() const;
 
     //Game flow
     void playHand();
